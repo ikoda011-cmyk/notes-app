@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="utf-8">
+    <title>Профиль</title>
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        html,
+        body {
+            margin: 0;
+            padding: 0;
+            min-height: 100%;
+            font-family: "glass", "Irch", Georgia, serif;
+            background-color: #dfe5d8;
+            background-image: url("/static/images/uunit.png");
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            background-attachment: fixed;
+            
+        }
+
+        .profile-page {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 30px 20px;
+        }
+
+        h1 {
+            font-weight: 400;
+            font-size: 48px;
+            color: #7a8c70;
+            margin: 0 0 24px 0;
+            text-align: center;
+            letter-spacing: 2px;
+        }
+
+        /* ===== Мини-рамка для входа ===== */
+        .login-box {
+            width: 100%;
+            max-width: 340px;
+            background: rgba(255, 255, 255, 0.85);
+            border: 1.5px solid #e5dfd3;
+            border-radius: 24px;
+            padding: 20px 22px 24px 22px;
+            box-shadow:
+                0 8px 20px rgba(0, 0, 0, 0.07),
+                0 0 0 3px rgba(229, 223, 211, 0.35);
+            margin-bottom: 30px;
+        }
+
+        .login-title {
+            font-size: 14px;
+            color: #7a8c70;
+            margin: 0 0 14px 0;
+            letter-spacing: 1px;
+        }
+
+        .login-box input {
+            width: 100%;
+            padding: 12px 16px;
+            margin-bottom: 12px;
+            border: 1px solid #e2ddd5;
+            border-radius: 16px;
+            background: #ffffff;
+            font-family: inherit;
+            font-size: 15px;
+            color: #2e2e2e;
+            outline: none;
+            transition: border-color 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .login-box input:last-child {
+            margin-bottom: 0;
+        }
+
+        .login-box input:focus {
+            border-color: #b9c9b3;
+            box-shadow: 0 0 0 4px rgba(185, 201, 179, 0.25);
+        }
+
+        /* ===== Блок смены темы ===== */
+        .theme-block {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .theme-text {
+            font-size: 16px;
+            color: #4a4a4a;
+            text-align: center;
+        }
+
+        /* Переключатель (визуальный, без эффекта на страницу) */
+        .theme-switch {
+            position: relative;
+            display: inline-block;
+            width: 56px;
+            height: 30px;
+            cursor: pointer;
+        }
+
+        .theme-switch input {
+            opacity: 0;
+            width: 0;
+            height: 0;
+        }
+
+        .slider {
+            position: absolute;
+            inset: 0;
+            background-color: #d6d6d0;
+            border-radius: 30px;
+            border: 1px solid #c2c2ba;
+            transition: background-color 0.25s ease, border-color 0.25s ease;
+        }
+
+        .slider::before {
+            content: "";
+            position: absolute;
+            height: 22px;
+            width: 22px;
+            left: 3px;
+            bottom: 3px;
+            background-color: #ffffff;
+            border-radius: 50%;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+            transition: transform 0.25s ease;
+        }
+
+        /* Состояние «включено» */
+        .theme-switch input:checked+.slider {
+            background-color: #AAAB83;
+            border-color: #8f906c;
+        }
+
+        .theme-switch input:checked+.slider::before {
+            transform: translateX(26px);
+        }
+    </style>
+</head>
+
+<body>
+    <div class="profile-page">
+        <h1>Профиль</h1>
+
+        <div class="login-box">
+            <p class="login-title">Вход:</p>
+            <input type="email" name="email" placeholder="Электронная почта">
+            <input type="password" name="password" placeholder="Пароль">
+        </div>
+
+        <div class="theme-block">
+            <div class="theme-text">Изменить тему на ночную/дневную</div>
+            <label class="theme-switch" title="Переключить тему">
+                <input type="checkbox">
+                <span class="slider"></span>
+            </label>
+        </div>
+    </div>
+</body>
+
+</html>
