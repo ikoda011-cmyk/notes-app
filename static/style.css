@@ -1,0 +1,688 @@
+@font-face {
+    font-family: "glass";
+    src: url("/static/fonts/glass.otf") format("opentype");
+    font-weight: normal;
+    font-style: normal;
+}
+
+@font-face {
+    font-family: "MyFont2";
+    src: url("/static/fonts/myfont.ttf") format("truetype");
+    font-weight: normal;
+    font-style: normal;
+}
+
+@font-face {
+    font-family: "Irch";
+    src: url("/static/fonts/Irch.ttf") format("truetype");
+    font-weight: normal;
+    font-style: normal;
+}
+
+@font-face {
+    font-family: "Zero";
+    src: url("/static/fonts/ZeroCool.otf") format("opentype");
+    font-weight: normal;
+    font-style: normal;
+}
+
+@font-face {
+    font-style: normal;
+    font-family: "Dane";
+    src: url("/static/fonts/Dane.ttf") format("truetype");
+    font-weight: normal;
+    font-style: normal;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    font-family: "Irch", Roboto, "Helvetica Neue", Arial, sans-serif;
+    background-color: #dfe5d8;
+    /* запасной цвет, если картинка не загрузится */
+    background-image: url("/static/images/uunit.png");
+    /* ← ваш файл */
+    background-size: cover;
+    /* картинка заполняет весь экран */
+    background-position: center;
+    /* центрируем */
+    background-repeat: no-repeat;
+    /* без повторов */
+    background-attachment: fixed;
+    color: #2e2e2e;
+    margin: 0;
+    padding: 0;
+    min-height: 100vh;
+    line-height: 1.6;
+}
+
+.container {
+    max-width: 640px;
+    margin: 0 auto;
+}
+
+h1 {
+    /*ЗАГЛАВНЫЙ ТЕКСТ*/
+    font-family: "glass", Georgia, serif;
+    font-weight: 400;
+    font-size: 65px;
+    color: #B1B592;
+    margin: 5px auto 20px auto;
+    text-align: center;
+    /* центрирует текст внутри заголовка */
+    width: 100%;
+}
+
+.main-title {
+    line-height: 0.8;
+    /* было 0.8 — строки налезали */
+    letter-spacing: 3px;
+    /* было 1-px — невалидно */
+    transform: rotate(-4deg);
+    margin: 30px auto 20px auto;
+}
+
+.h1-small {
+    font-size: 0.8em;
+    letter-spacing: 2px;
+    /* если у h1 большое расстояние между буквами, тут его лучше чуть уменьшить */
+    display: inline-block;
+    /* чтобы размер применялся аккуратно */
+}
+
+form.search {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+input[type="text"],
+/*ПОЛЕ найти*/
+textarea {
+    width: 100%;
+    padding: 12px 16px;
+    border: 2px solid #e2ddd5ea;
+    border-radius: 14px;
+    background: #fdfdfd;
+    /*цвет фона поля найти друга*/
+    font-size: 20px;
+    font-family: inherit;
+    color: #1a2124;
+    /*цвет текста в поле найти друга*/
+    outline: none;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+input[type="text"]:focus,
+/*ФОКУС ПОЛЯ*/
+textarea:focus {
+    border-color: #eeff5a;
+    /*цвет рамки при фокусе*/
+    box-shadow: 0 0 0 4px rgba(185, 201, 179, 0.25);
+}
+
+/* ===== Крестик внутри поля поиска ===== */
+.search-box {
+    position: relative;
+    flex: 2;
+    /* поле занимает всё доступное место, как раньше */
+}
+
+.search-box input {
+    width: 100%;
+    padding-right: 30px;
+    /* оставляем место под крестик справа */
+    box-sizing: border-box;
+}
+
+.clear-search {
+    position: absolute;
+    right: 10px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 24px;
+    height: 24px;
+    padding: 0;
+    border: none;
+    border-radius: 50%;
+    background: transparent;
+    color: #899b7f;
+    font-size: 26px;
+    line-height: 1;
+    cursor: pointer;
+    display: none;
+    /* по умолчанию скрыт */
+    align-items: center;
+    justify-content: center;
+    transition: background 0.2s ease, color 0.2s ease;
+}
+
+.clear-search:hover {
+    background: rgba(45, 76, 36, 0.08);
+    color: #333333;
+}
+
+/* Показываем крестик только когда в поле есть текст */
+.search-box input:not(:placeholder-shown)+.clear-search {
+    display: inline-flex;
+}
+
+button {
+    /*ЭТО КНОПКА НАЙТИ ДРУГА*/
+    padding: 12px 16px;
+    border: none;
+    border-radius: 18px;
+    background: #d2d2af6c;
+    color: #777575;
+    /*цвет текста кнопки найти друга*/
+    font-size: 24px;
+    font-family: "Irch", Georgia, serif;
+    cursor: pointer;
+    transition: background 0.2s ease;
+}
+
+button:hover {
+    background: #dde7d4;
+    /*цвет фона кнопки при наведении*/
+}
+
+a {
+    /* пока что не знаю, но был такой 4c7039*/
+    color: #493970;
+    /*цвет текста ссылок*/
+    text-decoration: none;
+}
+
+a.cloud {
+    /*КНОПКА добавить заметку*/
+    font-family: "Irch", Georgia, serif;
+    font-size: 22px;
+    display: inline-block;
+    padding: 10px 14px;
+    background: #dde7d4;
+    color: #5F5B5B;
+    border-radius: 18px;
+    transition: background 0.30s ease, transform 0.25s ease;
+}
+
+a.cloud:hover {
+    /*цвет фона при наведении на ссылку*/
+    background: #d2d2af5e;
+    transform: scale(1.04);
+    text-decoration: none;
+}
+
+a:hover {
+    text-decoration: underline;
+}
+
+.top-links {
+    position: static;
+    /* сбрасывает фиксацию, если была */
+    margin: 0;
+    /* убирает лишние вертикальные отступы */
+    padding: 0;
+    text-align: left;
+    /* margin-left: auto;  ← раскомментируйте, если нужно прижать кнопку к правому краю строки */
+}
+
+/*Общая основа для всех карточек*/
+.note {
+    position: relative;
+    /*обязательно оставить*/
+    background: #fffffe;
+    /* цвет фона заметок */
+    color: #24201a;
+    /* цвет текста заметок */
+    border-radius: 32px;
+    padding: 18px 90px 20px 22px;
+    /* справа 90px, чтобы не наезжала метка «срочно» */
+    margin-bottom: 14px;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.05);
+    transition: box-shadow 0.2s ease, transform 0.2s ease, border-color 0.2s ease;
+}
+
+/*Рамка обычных ЗАМЕТОК*/
+.note.plain-note {
+    border: 1.5px solid #e5dfd3;
+    box-shadow:
+        0 4px 14px rgba(0, 0, 0, 0.05),
+        0 0 0 3px rgba(229, 223, 211, 0.35);
+}
+
+/*Рамка ЗАДАЧ*/
+.note.task {
+    border: 1.5px solid #e5dfd3;
+    box-shadow:
+        0 4px 14px rgba(0, 0, 0, 0.05),
+        0 0 0 3px rgba(229, 223, 211, 0.35);
+}
+
+/*Наведение для ЗАДАЧ*/
+.note.task:hover {
+    box-shadow:
+        0 8px 22px rgba(104, 90, 58, 0.475);
+}
+
+/* Наведение для обычных ЗАМЕТОК*/
+.note.plain-note:hover {
+    box-shadow: 0 8px 22px rgba(104, 90, 58, 0.475);
+    transform: translateY(-1px);
+}
+
+/*Наведение для СРОЧНЫХ*/
+.note.urgent:hover {
+    box-shadow: 0 8px 22px rgba(68, 104, 58, 0.475);
+    transform: translateY(-1px);
+}
+
+.note-meta {
+    /*даты*/
+    position: absolute;
+    bottom: 12px;
+    right: 20px;
+    margin: 0;
+    font-size: 14px;
+    font-family: "Irch", Georgia, serif;
+    color: #56481c;
+}
+
+.note-row {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    margin-top: 6px;
+}
+
+.delete-link {
+    display: inline-block;
+    margin-top: 15px;
+    font-size: 18px;
+    color: #c98a8a;
+}
+
+.delete-link:hover {
+    color: #8b4848;
+    /*цвет текста при наведении на ссылку удаления*/
+}
+
+.empty {
+    /*ПУСТОЙ СПИСОК*/
+    display: block;
+    font-family: "MyFont2", Georgia, serif;
+    color: #444444;
+    font-size: 38px;
+    text-align: center;
+    padding: 25px 0;
+}
+
+/*Панель вкладок:*/
+.tabs {
+    position: fixed;
+    top: 50%;
+    right: 24px;
+    transform: translateY(-50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    /* чтобы кнопки не растягивались в овал */
+    gap: 10px;
+    z-index: 100;
+    background: transparent;
+    padding: 0;
+    box-shadow: none;
+}
+
+/*Белая матовая капля*/
+.tab {
+    box-sizing: border-box;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 60px;
+    height: 60px;
+    min-width: 60px;
+    min-height: 60px;
+    padding: 6px 10px;
+    aspect-ratio: 1 / 1;
+    /* круг, который растёт под длину текста */
+    flex: 0 0 auto;
+
+    border-radius: 50%;
+    /* Мягкая матовая заливка */
+    background: radial-gradient(circle at 50% 35%, #ffffff 70%, #f3f3f3 100%);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    border: none;
+
+    /*тени для кнопок*/
+    box-shadow:
+        inset 0 10px 12px -8px rgba(0, 0, 0, 0.40),
+        0 6px 12px -4px rgba(0, 0, 0, 0.45);
+
+    color: #4a4a4a;
+    font-family: "Irch", Georgia, serif;
+    font-size: 33px;
+    font-weight: 400;
+    line-height: 1.15;
+    text-align: center;
+    text-decoration: none;
+
+    /* Чтобы текст не обрезался в "..." */
+    white-space: nowrap;
+    overflow: visible;
+    text-overflow: clip;
+
+    transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+}
+
+.tab:hover {
+    transform: translateY(-2px);
+    box-shadow:
+        inset 0 10px 12px -8px rgba(0, 0, 0, 0.38),
+        0 8px 14px -4px rgba(0, 0, 0, 0.25);
+    text-decoration: none;
+}
+
+/* Нажатие мышкой в момент клика */
+.tab:active {
+    transform: translateY(1px) scale(0.97);
+}
+
+/*Активная вкладка КНОПОК*/
+.tab.active {
+    background: radial-gradient(circle at 50% 35%, #ffffff 60%, #4f6e10f2 100%);
+    color: #33352a;
+    box-shadow:
+        inset 0 10px 12px -8px rgba(90, 92, 65, 0.65),
+        0 8px 14px -4px rgba(90, 92, 65, 0.45);
+}
+
+/*Выбор «Заметка / Задача»*/
+.type-choice {
+    display: flex;
+    gap: 20px;
+    margin-bottom: 16px;
+}
+
+.type-choice label {
+    display: inline-flex;
+    align-items: center;
+    font-family: "Irch", Georgia, serif;
+    font-size: 20px;
+    gap: 6px;
+    cursor: pointer;
+    color: #98988b;
+    /*цвет текста*/
+}
+
+/*Строка с кружком и текстом */
+.note-row {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    margin-top: 8px;
+}
+
+/*Кружок-кнопка «выполнено» (только у задач)*/
+.toggle-btn {
+    flex-shrink: 0;
+    width: 22px;
+    height: 22px;
+    border: 2px solid #b9c9b3;
+    border-radius: 50%;
+    background: #ffffff;
+    /*цвет фона кружка*/
+    color: #6b581fb5;
+    /*`цвет галочки*/
+    font-size: 14px;
+    font-weight: bold;
+    line-height: 1;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+    transition: background 0.2s ease, border-color 0.2s ease, transform 0.15s ease;
+}
+
+.toggle-btn:hover {
+    border-color: #93a48b;
+    /*цвет рамки кружка при наведении*/
+    transform: scale(1.1);
+    text-decoration: none;
+}
+
+.toggle-btn.checked {
+    background: #a5a0b8;
+    /*цвет фона кружка при выполнении*/
+    color: #8b6d21;
+    /*цвет галочки при выполнении*/
+    border-color: #a8b8a0;
+    /*цвет рамки кружка при выполнении*/
+}
+
+.note-text {
+    /*текст задач*/
+    flex: 1;
+    font-family: Georgia, serif;
+    font-size: 16px;
+    white-space: pre-wrap;
+    word-wrap: break-word;
+}
+
+/* ===== Выполненная задача ===== */
+.note.done .note-text {
+    text-decoration: line-through;
+    color: #6743f7;
+    /*цвет текста выполненной задачи*/
+}
+
+.note.done .note-meta {
+    color: #f1e9d1e7;
+}
+
+@media (max-width: 850px) {
+    .tabs {
+        position: static;
+        top: auto;
+        right: auto;
+        transform: none;
+        flex-direction: row;
+        flex-wrap: wrap;
+        /* если экран совсем узкий — перенесутся */
+        justify-content: center;
+        gap: 12px;
+        /* расстояние между кругами в ряд */
+        margin-bottom: 24px;
+        padding: 0;
+        background: transparent;
+        box-shadow: none;
+    }
+
+    .tab {
+        width: 78px;
+        /* чуть меньше на мобильном */
+        height: 78px;
+        font-size: 12px;
+    }
+}
+
+/*МЕТКА СРОЧНО*/
+.urgent-label {
+    font-family: "glass", Georgia, serif;
+    position: absolute;
+    top: 12px;
+    /* отступ от верхнего края карточки */
+    right: 14px;
+    /* отступ от правого края */
+    display: inline-block;
+    padding: 1px 14px;
+    border-radius: 20px;
+    background: #bedcbda5;
+    color: #3c3830;
+    font-size: 22px;
+    font-weight: 500;
+    vertical-align: middle;
+}
+
+/* Лёгкий акцент самой карточке */
+.note.urgent {
+    box-shadow: 0 4px 14px rgba(179, 86, 86, 0.15);
+}
+
+/* ===== Исправление формы добавления и поля ввода ===== */
+.container {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+}
+
+/* Форма поиска на главной остаётся в строку */
+form.search {
+    display: flex;
+    flex-direction: nowrap;
+    align-items: center;
+    gap: 10px;
+}
+
+/* Форма добавления заметки — строго сверху вниз */
+form:not(.search) {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    width: 100%;
+    max-width: 520px;
+    margin: 0 auto;
+}
+
+/* Само окно ввода текста — на всю ширину формы */
+textarea {
+    display: block;
+    width: 100%;
+    min-width: 0;
+    min-height: 160px;
+    box-sizing: border-box;
+    resize: vertical;
+}
+
+/* Чтобы радиокнопки и «Срочная» аккуратно переносились */
+.type-choice {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px 20px;
+    justify-content: center;
+}
+
+/*КАРТИНКА на главной*/
+.main-image {
+    display: block;
+    width: 100%;
+    max-width: 250px;
+    /* размер картинки — подберите под себя */
+    height: auto;
+    margin: 10px auto 25px auto;
+    /* центрируем и даём отступ до поиска */
+    /* мягкие углы, если картинка прямоугольная */
+    object-fit: contain;
+}
+
+/*Кнопка-домик*/
+.house-btn {
+    position: fixed;
+    /* остаётся на месте при прокрутке */
+    top: 16px;
+    /* отступ от верхнего края */
+    left: 30px;
+    /* отступ от левого края */
+    z-index: 100;
+    /* поверх остальных элементов */
+
+    width: 65px;
+    /* размер с вашего макета */
+    height: 55px;
+    display: block;
+    text-decoration: none;
+
+    background: transparent;
+    /* фон/овал уже внутри SVG */
+    border: none;
+    box-shadow: none;
+
+    transition: transform 0.2s ease;
+}
+
+.house-btn img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    display: block;
+}
+
+.house-btn:hover {
+    transform: scale(1.07);
+    /* при наведении чуть увеличивается */
+}
+
+/* ===== Кнопка «Найти» со спиралью через SVG ===== */
+.search-btn {
+    position: relative;
+    min-width: 90px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    transition: min-width 0.4s ease, width 0.4s ease, height 0.4s ease,
+        border-radius 0.4s ease, padding 0.4s ease;
+}
+
+.search-btn .btn-text {
+    transition: opacity 0.2s ease;
+}
+
+.search-btn .btn-spiral {
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.2s ease;
+    transform: scaleX(1.35);
+    /* ← растягивает спираль в ширину на 35% */
+}
+
+/* При клике кнопка сжимается в круг, текст скрывается, спираль появляется */
+.search-btn.loading {
+    min-width: 48px;
+    width: 48px;
+    height: 48px;
+    padding: 0;
+    border-radius: 50%;
+}
+
+.search-btn.loading .btn-text {
+    opacity: 0;
+}
+
+.search-btn.loading .btn-spiral {
+    opacity: 1;
+}
+
+/*Текст самой записи*/
+.note-text {
+    flex: 1;
+    font-family: "Dane", Georgia, serif;
+    font-size: 18px;
+    color: #4c453b;
+    letter-spacing: 1.5px;
+    line-height: 1.5;
+    white-space: pre-wrap;
+    /* сохраняет переносы строк */
+    word-wrap: break-word;
+    /* переносит длинные слова */
+}
+/* ===== Отступ сверху для страниц Задач и Заметок ===== */
+.container.subpage {
+    padding-top: 10px;
+    /* ← расстояние от верхнего края экрана (подберите 60px–120px) */
+}
