@@ -686,3 +686,127 @@ textarea {
     padding-top: 10px;
     /* ← расстояние от верхнего края экрана (подберите 60px–120px) */
 }
+/* ===== АДАПТИВ ДЛЯ ПЛАНШЕТОВ И ТЕЛЕФОНОВ ===== */
+@media (max-width: 850px) {
+
+    /* 1. Чиним фон: убираем fixed, который ломается на мобильных */
+    html, body {
+        background-color: #dfe5d8;
+        background-attachment: scroll;
+        background-size: cover;
+        background-position: center;
+        min-height: 100dvh;
+        overflow-x: hidden;
+    }
+
+    /* 2. Центральная колонка занимает всю ширину с небольшими отступами */
+    .container {
+        width: 100%;
+        max-width: 100%;
+        padding: 16px 14px 110px 14px;
+        margin: 0 auto;
+    }
+
+    /* 3. Кнопки-капли: переносим из правого края вниз по центру горизонтально */
+    .tabs {
+        position: fixed;
+        top: auto;
+        bottom: 14px;
+        left: 50%;
+        right: auto;
+        transform: translateX(-50%);
+        flex-direction: row;
+        align-items: center;
+        justify-content: center;
+        gap: 12px;
+        background: rgba(255, 255, 255, 0.65);
+        padding: 8px 12px;
+        border-radius: 40px;
+        backdrop-filter: blur(8px);
+        -webkit-backdrop-filter: blur(8px);
+        box-shadow: 0 4px 16px rgba(0, 0, 0, 0.12);
+        z-index: 200;
+    }
+
+    .tab {
+        width: 52px;
+        height: 52px;
+        min-width: 52px;
+        min-height: 52px;
+        padding: 4px;
+        font-size: 18px;
+    }
+
+    /* 4. Домик в углу делаем компактнее, чтобы не закрывал заголовок */
+    .house-btn {
+        width: 56px;
+        height: 46px;
+        top: 10px;
+        left: 10px;
+    }
+
+    /* 5. Заголовок и картинка не вылезают за экран */
+    h1, .main-title {
+        font-size: 36px;
+        margin-top: 56px; /* оставляем место под домик */
+        letter-spacing: 1px;
+    }
+
+    .main-image {
+        max-width: 80%;
+        margin-bottom: 16px;
+    }
+
+    /* 6. Поиск и кнопка «Добавить» аккуратно переносятся */
+    form.search {
+        flex-wrap: wrap;
+        gap: 8px;
+        justify-content: center;
+    }
+
+    .search-box {
+        flex: 1 1 100%;
+        min-width: 0;
+    }
+
+    .search-btn,
+    a.cloud {
+        flex: 0 0 auto;
+    }
+
+    /* 7. Карточки: убираем гигантский отступ справа, даём место тексту */
+    .note {
+        padding: 16px 16px 42px 16px;
+        border-radius: 24px;
+    }
+
+    .urgent-label {
+        top: 10px;
+        right: 12px;
+        font-size: 11px;
+        padding: 3px 8px;
+    }
+
+    .note-text {
+        font-size: 15px;
+    }
+}
+
+/* ===== Дополнительно для совсем узких телефонов ===== */
+@media (max-width: 480px) {
+    .tab {
+        width: 46px;
+        height: 46px;
+        min-width: 46px;
+        min-height: 46px;
+        font-size: 16px;
+    }
+
+    h1, .main-title {
+        font-size: 28px;
+    }
+
+    .note {
+        padding: 14px 14px 40px 14px;
+    }
+}
